@@ -1,0 +1,281 @@
+/* Load Roboto Serif with variable weights 100–900 in normal and italic styles; swap keeps text visible while loading. */
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Serif:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* fallback */
+@font-face {
+    font-family: 'Material Icons';
+    font-style: normal;
+    font-weight: 400;
+    src: url(https://fonts.gstatic.com/s/materialicons/v139/flUhRq6tzZclQEJ-Vdg-IuiaDsNcIhQ8tQ.woff2) format('woff2');
+}
+
+
+a {
+    color: #145da0;
+    /* color: #1772d0; */
+    /* color: #426eb4; */
+    text-decoration: none;
+}
+
+a:focus,
+a:hover {
+    color: #01949a;
+    text-decoration: none;
+}
+
+
+/* Use Roboto Serif throughout, with system fonts as fallbacks. */
+body,
+td,
+th,
+tr,
+p,
+a {
+    font-family: 'Roboto Serif', Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 150%;
+}
+
+i {
+    font-size: 28px
+}
+
+strong,
+b {
+    font-family: 'Roboto Serif', Georgia, 'Times New Roman', serif;
+    font-size: inherit;
+    font-weight: 600;
+}
+
+highlight {
+    font-family: 'Roboto Serif', Georgia, 'Times New Roman', serif;
+    font-size: inherit;
+    color: #db1f48;
+}
+
+heading {
+    font-family: 'Roboto Serif', Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+}
+
+year {
+    font-family: 'Roboto Serif', Georgia, 'Times New Roman', serif;
+    font-size: 26px;
+}
+
+papertitle {
+    font-family: 'Roboto Serif', Georgia, 'Times New Roman', serif;
+    font-size: 17px;
+    font-weight: 500
+}
+
+name {
+    font-family: 'Roboto Serif', Georgia, 'Times New Roman', serif;
+    font-size: 30px;
+}
+
+.one {
+    width: 160px;
+    height: 160px;
+    position: relative;
+}
+
+.two {
+    width: 160px;
+    height: 160px;
+    position: absolute;
+    transition: opacity .2s ease-in-out;
+    -moz-transition: opacity .2s ease-in-out;
+    -webkit-transition: opacity .2s ease-in-out;
+}
+
+.fade {
+    transition: opacity .2s ease-in-out;
+    -moz-transition: opacity .2s ease-in-out;
+    -webkit-transition: opacity .2s ease-in-out;
+}
+
+span.highlight {
+    background-color: #ffffd0;
+}
+
+.image-cropper {
+    width: 160px;
+    height: 160px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+.indented-text {
+    text-indent: 18px;
+}
+
+.indented-text>* {
+    text-indent: inherit;
+}
+
+.no-select {
+    user-select: none;
+    /* Disables text selection */
+}
+
+.thumb-cell {
+    width: 36%;
+    vertical-align: middle;
+    padding: 10px;
+}
+
+.text-cell {
+    width: 64%;
+    vertical-align: middle;
+    padding: 10px;
+}
+
+.thumb {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+
+.thumb-video {
+    width: 100%;
+    display: block;
+}
+
+.thumb-video video {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+
+.section-table {
+    width: 100%;
+    border: 0;
+    border-spacing: 0;
+    border-collapse: separate;
+    margin: 0 auto;
+}
+
+/* Wider desktop reading area, similar to the reference portfolio. */
+.page-layout {
+    width: 80%;
+    max-width: 800px;
+    border: 0;
+    border-spacing: 0;
+    margin: 0 auto;
+}
+
+/* Give text the full screen width on phones instead of squeezing columns. */
+@media (max-width: 767px) {
+    body {
+        margin: 16px;
+    }
+
+    body, td, th, tr, p, a {
+        font-size: 18px;
+    }
+
+    .page-layout {
+        width: 100%;
+        table-layout: fixed;
+        overflow-wrap: anywhere;
+    }
+
+    .bio-cell, .photo-cell,
+    .thumb-cell, .text-cell {
+        display: block;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    .image-cropper {
+        margin: 0 auto 16px;
+    }
+
+    .thumb-cell, .text-cell {
+        padding: 10px 0;
+    }
+
+    .affiliations {
+        width: 100% !important;
+        table-layout: fixed;
+    }
+
+    .affiliations img, audio {
+        max-width: 100%;
+    }
+
+    .affiliations img {
+        height: auto;
+        max-height: 80px;
+    }
+
+    papertitle {
+        font-size: 18px;
+    }
+}
+
+/* Lightbox overlay */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 2rem;
+    /* breathing room for caption */
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 92vw;
+    max-height: 80vh;
+    /* leave room for caption */
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    cursor: zoom-out;
+    display: block;
+}
+
+/* Stack image above caption and center them; figure width = image width */
+.lightbox-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* centers caption to the image */
+    margin: 0;
+    max-width: 92vw;
+    max-height: 92vh;
+}
+
+/* Image scales within viewport, leaving space for caption */
+.lightbox-content>img {
+    max-width: 100%;
+    max-height: 80vh;
+    /* room for caption */
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    cursor: zoom-out;
+    display: block;
+}
+
+/* Caption sits just under the image and is centered */
+.lightbox-caption {
+    margin-top: 0.75rem;
+    text-align: center;
+    color: #eee;
+    font: 300 14px/1.4 'Roboto Serif', Georgia, 'Times New Roman', serif;
+    /* prevent caption from exceeding image width */
+    max-width: 100%;
+    word-break: break-word;
+}
